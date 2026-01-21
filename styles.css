@@ -31,6 +31,12 @@ body {
     border-radius: 15px;
     overflow: hidden;
     filter: drop-shadow(0 9px 10px #b3b3b3);
+    transition: transform 0.3s ease-out, filter 0.3s ease-out; 
+}
+
+#library-card:hover {
+    transform: translateY(-7px);
+    filter: drop-shadow(0 9px 20px #b1b1b1);
 }
 
 #library-card-info {
@@ -87,14 +93,70 @@ img {
     display: flex;
     flex-direction: column;
     padding: 20px;
+    margin: 20px;
 }
 
 .book-form label {
     font-size: 1.25rem;
+    padding-top: 20px;
+    padding-bottom: 5px;
+    font-size: 16px;
+}
+
+.book-form input {
+    font-size: 16px;
+    height: 35px;
+    border-radius: 5px;
+    border: 1px solid #808080;
+}
+
+.book-form select {
+    height: 35px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #808080;
 }
 
 .book-form h2 {
     text-align: center;
+}
+
+#form-buttons {
+    padding-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    height: 50px;
+    gap: 10px;
+}
+
+#open-book-form,
+#cancel-form,
+#submit-form {
+   font-size: 16px;
+   border: none;
+   border-radius: 5px;
+   cursor: pointer;
+    
+}
+
+#open-book-form {
+    height: 50px;
+    width: 100px;
+}
+
+#open-book-form:hover,
+#submit-form:hover {
+    background-color: rgb(255, 171, 92);
+   
+}
+
+#cancel-form:hover {
+    background-color: rgb(253, 209, 209);
+}
+
+input {
+    height: 25px;
+    /* border: 1px solid black; */
 }
 
 span {
