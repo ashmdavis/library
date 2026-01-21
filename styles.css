@@ -110,6 +110,17 @@ img {
     border: 1px solid #808080;
 }
 
+input:focus {
+    outline: 1px solid #808080;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="url"] {
+    padding-left: 10px;
+}
+
+
 .book-form select {
     height: 35px;
     font-size: 16px;
@@ -152,11 +163,6 @@ img {
 
 #cancel-form:hover {
     background-color: rgb(253, 209, 209);
-}
-
-input {
-    height: 25px;
-    /* border: 1px solid black; */
 }
 
 span {

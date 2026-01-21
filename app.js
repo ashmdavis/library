@@ -15,7 +15,7 @@ function Book(title, author, pages, read, bookCover) {
 
 // book demos
 function bookDemo() {
-    const theHungerGames = new Book("The Hunger Games", "Suzanne Collins", "385", "Read", "https://m.media-amazon.com/images/I/71un2hI4mcL._SL1500_.jpg");
+    const theHungerGames = new Book("The Hunger Games", "Suzanne Collins", "384", "Read", "https://m.media-amazon.com/images/I/71un2hI4mcL._SL1500_.jpg");
     const twilight = new Book("Twilight", "Stephenie Meyer", "416", "Read", "https://m.media-amazon.com/images/I/61hnjkhSdcL._SL1500_.jpg");
     const theHobbit = new Book("The Hobbit", "J.R.R Tolkien", "300", "Not Read", "https://m.media-amazon.com/images/I/712cDO7d73L._SL1500_.jpg");
 
@@ -31,17 +31,17 @@ const bookFormSubmission = document.querySelector(".book-form").addEventListener
     event.preventDefault();
 
     if (event.submitter.value === "submit") {
-        const title = document.querySelector("#title").value;
-        const author = document.querySelector("#author").value;
+        const title = document.querySelector("#title").value.trim();
+        const author = document.querySelector("#author").value.trim();
         const pages = document.querySelector("#pages").value;
         const read = document.querySelector("#read").value;
-        const bookCover = document.querySelector("#cover").value;
+        const bookCover = document.querySelector("#cover").value.trim();
 
         const newBook = new Book(title, author, pages, read, bookCover);
 
         addBookToLibrary(newBook);
         displayLibrary();
-    }
+    }  
 
     event.target.reset();
     bookFormPopUp.classList.remove("open");
