@@ -1,4 +1,4 @@
-const myLibrary = [];
+let myLibrary = [];
 
 // Constructor book function
 function Book(title, author, pages, read, bookCover) {
@@ -22,6 +22,7 @@ function bookDemo() {
     myLibrary.push(theHungerGames);
     myLibrary.push(twilight);
     myLibrary.push(theHobbit)
+
     displayLibrary();
 }
 bookDemo();
@@ -41,8 +42,7 @@ const bookFormSubmission = document.querySelector(".book-form").addEventListener
 
         addBookToLibrary(newBook);
         displayLibrary();
-    }  
-
+    }
     event.target.reset();
     bookFormPopUp.classList.remove("open");
 });
@@ -83,5 +83,3 @@ openBookForm.addEventListener("click", () => {
 cancelBookForm.addEventListener("click", () => {
     bookFormPopUp.classList.remove("open");
 });
-
-
