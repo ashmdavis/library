@@ -36,27 +36,34 @@ header {
     height: 200px;
     display: flex;
     flex-direction: row-reverse;
-    /* border: 1px solid black; */
     border-radius: 15px;
     overflow: hidden;
     filter: drop-shadow(0 9px 10px #b3b3b3);
-    transition: transform 0.3s ease-out, filter 0.3s ease-out; 
+    transition: transform 0.3s ease-out, filter 0.3s ease-out, height 0.3s ease-out;
 }
 
 .library-card.expanded {
     height: 300px;
+    transition: height 0.3s ease-out;
 }
 .library-card:hover.expanded {
     transform: none;
 }
 
+#expanded-card-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
 .library-card #card-button-controls {
     display: none;
-
 }
 
 .library-card.expanded #card-button-controls{
     display: flex;
+    flex-direction: row-reverse;
 }
 
 .library-card:hover {
@@ -77,11 +84,36 @@ header {
 #library-book-cover {
     width: 200px;
     height: inherit;
+    transition: width 0.3s ease-out;
+}
+
+#read-status {
+    height: 20px;
+    width: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 14px;
+    background-color: black;
+    border-radius: 25px;
+    color: black;
+}
+
+#read-status.read {
+    background-color: rgb(134, 190, 134);
+}
+#read-status.not-read {
+    background-color: rgb(131, 158, 231);
+}
+#read-status.did-not-finish {
+    background-color: rgb(255, 195, 84);
 }
 
 .library-card.expanded #library-book-cover {
     width: 350px;
     height: inherit;
+    transition: width 0.3s ease-out;
 }
 
 .card-ui-buttons {
