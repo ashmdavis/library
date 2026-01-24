@@ -24,6 +24,19 @@ function Book(title, author, pages, read, bookCover) {
     }
 }
 
+const openBookForm = document.getElementById("open-book-form");
+const cancelBookForm = document.getElementById("cancel-form");
+const bookFormPopUp = document.getElementById("modal");
+
+// opens "add book" form as a pop up window
+openBookForm.addEventListener("click", () => {
+    bookFormPopUp.classList.add("open");
+});
+// closes "add book" form as a pop up window
+cancelBookForm.addEventListener("click", () => {
+    bookFormPopUp.classList.remove("open");
+});
+
 // take user form submission input and submit information into Book object literal
 const bookFormSubmission = document.querySelector(".book-form").addEventListener("submit", function (event) {
     event.preventDefault();
@@ -56,34 +69,84 @@ function displayLibrary() {
     libraryContainer.innerHTML = "";
 
     myLibrary.forEach((book) => {
+        // book container
         const libraryCard = document.createElement("div");
         libraryCard.id = "library-card";
         libraryContainer.appendChild(libraryCard);
+        expandBookCard(libraryCard);
 
+        // information about the book
         const libraryBookInfo = document.createElement("div");
         libraryBookInfo.id = "library-card-info";
-        libraryBookInfo.innerHTML = `<span>${book.title}</span><br>${book.author}<br>${book.pages} pages<br>${book.read}`
-        libraryCard.append(libraryBookInfo);
+        libraryBookInfo.innerHTML = `<div><span>${book.title}</span><br>${book.author}<br>${book.pages} pages<br>${book.read}</div>`
+        libraryCard.appendChild(libraryBookInfo);
 
+        // book cover art
         const libraryBookCover = document.createElement("div");
         libraryBookCover.innerHTML = `<img src="${book.bookCover}" alt="${book.title} book cover">`
         libraryBookCover.id = "library-book-cover";
         libraryCard.appendChild(libraryBookCover);
+
+        // UI when book card is selected
+        const cardButtonContainer = document.createElement("div");
+        libraryBookInfo.appendChild(cardButtonContainer);
+        cardButtonContainer.id = "card-button-controls";
+
+        const closeActiveCard = document.createElement("button");
+        closeActiveCard.id = "close-active-card";
+        closeActiveCard.classList.add("card-ui-buttons");
+        closeActiveCard.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>`
+        cardButtonContainer.appendChild(closeActiveCard);
+
+        const bookDeleteButton = document.createElement("button");
+        bookDeleteButton.id = "delete-book";
+        bookDeleteButton.classList.add("card-ui-buttons");
+        bookDeleteButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>`
+        cardButtonContainer.appendChild(bookDeleteButton);
+
+        const editCardButton = document.createElement("button");
+        editCardButton.id = "edit-card";
+        editCardButton.classList.add("card-ui-buttons");
+        editCardButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h357l-80 80H200v560h560v-278l80-80v358q0 33-23.5 56.5T760-120H200Zm280-360ZM360-360v-170l367-367q12-12 27-18t30-6q16 0 30.5 6t26.5 18l56 57q11 12 17 26.5t6 29.5q0 15-5.5 29.5T897-728L530-360H360Zm481-424-56-56 56 56ZM440-440h56l232-232-28-28-29-28-231 231v57Zm260-260-29-28 29 28 28 28-28-28Z"/></svg>`
+        cardButtonContainer.appendChild(editCardButton);
+
+    });
+    activeCardControls();
+}
+
+function expandBookCard(card) {
+    card.addEventListener("click", function () {
+        card.classList.add("expanded");
+    });
+
+    // if click outside of active card, remove class
+    document.addEventListener("click", e => {
+        if (!card.contains(e.target)) {
+            card.classList.remove("expanded");
+        }
     });
 }
 
-const openBookForm = document.getElementById("open-book-form");
-const cancelBookForm = document.getElementById("cancel-form");
-const bookFormPopUp = document.getElementById("modal");
+function activeCardControls() {
+    const cardUiButtons = document.querySelectorAll(".card-ui-buttons")
+    cardUiButtons.forEach(button => {
+        button.addEventListener("click", event => {
+            const buttonId = event.currentTarget.id;
 
-// opens "add book" form as a pop up window
-openBookForm.addEventListener("click", () => {
-    bookFormPopUp.classList.add("open");
-});
-// closes "add book" form as a pop up window
-cancelBookForm.addEventListener("click", () => {
-    bookFormPopUp.classList.remove("open");
-});
+            switch (buttonId) {
+                case "delete-book":
+                    console.log("delete");
+                    break;
+                case "close-active-card":
+                    console.log("card closed");
+                    break;
+                case "edit-card":
+                    console.log("edit card");
+                    break;
+            }
+        });
+    });
+}
 
 // book demos
 function bookDemo() {
@@ -94,6 +157,6 @@ function bookDemo() {
     myLibrary.push(theHungerGames);
     myLibrary.push(twilight);
     myLibrary.push(theHobbit)
-   
+
     displayLibrary();
 }

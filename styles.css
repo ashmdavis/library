@@ -43,6 +43,21 @@ header {
     transition: transform 0.3s ease-out, filter 0.3s ease-out; 
 }
 
+#library-card.expanded {
+    height: 300px;
+}
+#library-card:hover.expanded {
+    transform: none;
+}
+
+#library-card #card-button-controls {
+    display: none;
+}
+
+#library-card.expanded #card-button-controls{
+    display: flex;
+}
+
 #library-card:hover {
     transform: translateY(-7px);
     filter: drop-shadow(0 9px 20px #b1b1b1);
@@ -52,12 +67,40 @@ header {
     background-color: white;
     width: 100%;
     padding: 15px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     
 }
 
 #library-book-cover {
     width: 200px;
     height: inherit;
+}
+
+#library-card.expanded #library-book-cover {
+    width: 350px;
+    height: inherit;
+}
+
+.card-ui-buttons {
+    height: 30px;
+    width: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    background-color: transparent;
+    gap: 10px;
+}
+
+.card-ui-buttons svg path {
+    fill: rgb(121, 121, 121);
+
+}
+.card-ui-buttons:hover svg path {
+    fill: rgb(0, 0, 0);
+
 }
 
 img {
@@ -184,12 +227,12 @@ span {
         grid-template-columns: repeat(3, minmax(200px,1fr));
     }
 }
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
     .library-container {
         grid-template-columns: repeat(2, minmax(200px,1fr));
     }
 }
-@media (max-width: 580px) {
+@media (max-width: 600px) {
     .library-container {
         grid-template-columns: repeat(1, minmax(200px,1fr));
     }
