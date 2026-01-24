@@ -30,7 +30,7 @@ header {
     padding: 20px 0;
 }
 
-#library-card {
+.library-card {
     background-color: gray;
     width: 100%;
     height: 200px;
@@ -43,22 +43,23 @@ header {
     transition: transform 0.3s ease-out, filter 0.3s ease-out; 
 }
 
-#library-card.expanded {
+.library-card.expanded {
     height: 300px;
 }
-#library-card:hover.expanded {
+.library-card:hover.expanded {
     transform: none;
 }
 
-#library-card #card-button-controls {
+.library-card #card-button-controls {
     display: none;
+
 }
 
-#library-card.expanded #card-button-controls{
+.library-card.expanded #card-button-controls{
     display: flex;
 }
 
-#library-card:hover {
+.library-card:hover {
     transform: translateY(-7px);
     filter: drop-shadow(0 9px 20px #b1b1b1);
 }
@@ -78,7 +79,7 @@ header {
     height: inherit;
 }
 
-#library-card.expanded #library-book-cover {
+.library-card.expanded #library-book-cover {
     width: 350px;
     height: inherit;
 }

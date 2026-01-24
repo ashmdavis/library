@@ -1,4 +1,4 @@
-const myLibrary = JSON.parse(localStorage.getItem("books")) || [];
+let myLibrary = JSON.parse(localStorage.getItem("books")) || [];
 
 // library loaded at the beginning of page refresh
 displayLibrary();
@@ -71,7 +71,8 @@ function displayLibrary() {
     myLibrary.forEach((book) => {
         // book container
         const libraryCard = document.createElement("div");
-        libraryCard.id = "library-card";
+        libraryCard.classList.add("library-card")
+        libraryCard.dataset.id = book.id;
         libraryContainer.appendChild(libraryCard);
         expandBookCard(libraryCard);
 
@@ -98,20 +99,31 @@ function displayLibrary() {
         closeActiveCard.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>`
         cardButtonContainer.appendChild(closeActiveCard);
 
+        closeActiveCard.addEventListener("click", () => {
+            setTimeout(() => {
+                libraryCard.classList.remove("expanded");
+            }, 50); 
+        });
+
         const bookDeleteButton = document.createElement("button");
         bookDeleteButton.id = "delete-book";
         bookDeleteButton.classList.add("card-ui-buttons");
         bookDeleteButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>`
         cardButtonContainer.appendChild(bookDeleteButton);
 
+        bookDeleteButton.addEventListener("click", () => {
+            myLibrary = myLibrary.filter(libraryCard => libraryCard.id !== book.id);
+            localStorage.setItem("books", JSON.stringify(myLibrary));
+            displayLibrary();
+        });
+
         const editCardButton = document.createElement("button");
         editCardButton.id = "edit-card";
         editCardButton.classList.add("card-ui-buttons");
         editCardButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h357l-80 80H200v560h560v-278l80-80v358q0 33-23.5 56.5T760-120H200Zm280-360ZM360-360v-170l367-367q12-12 27-18t30-6q16 0 30.5 6t26.5 18l56 57q11 12 17 26.5t6 29.5q0 15-5.5 29.5T897-728L530-360H360Zm481-424-56-56 56 56ZM440-440h56l232-232-28-28-29-28-231 231v57Zm260-260-29-28 29 28 28 28-28-28Z"/></svg>`
         cardButtonContainer.appendChild(editCardButton);
-
     });
-    activeCardControls();
+    // activeCardControls();
 }
 
 function expandBookCard(card) {
@@ -127,26 +139,26 @@ function expandBookCard(card) {
     });
 }
 
-function activeCardControls() {
-    const cardUiButtons = document.querySelectorAll(".card-ui-buttons")
-    cardUiButtons.forEach(button => {
-        button.addEventListener("click", event => {
-            const buttonId = event.currentTarget.id;
+// function activeCardControls() {
+//     const cardUiButtons = document.querySelectorAll(".card-ui-buttons")
+//     cardUiButtons.forEach(button => {
+//         button.addEventListener("click", event => {
+//             const buttonId = event.currentTarget.id;
 
-            switch (buttonId) {
-                case "delete-book":
-                    console.log("delete");
-                    break;
-                case "close-active-card":
-                    console.log("card closed");
-                    break;
-                case "edit-card":
-                    console.log("edit card");
-                    break;
-            }
-        });
-    });
-}
+//             switch (buttonId) {
+//                 case "delete-book":
+//                     console.log("delete");
+//                     break;
+//                 case "close-active-card":
+//                     console.log("card closed");
+//                     break;
+//                 case "edit-card":
+//                     console.log("edit card");
+//                     break;
+//             }
+//         });
+//     });
+// }
 
 // book demos
 function bookDemo() {
