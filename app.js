@@ -33,6 +33,8 @@ function Book(title, author, pages, read, bookCover, bookRating) {
 const openBookForm = document.getElementById("open-book-form");
 const cancelBookForm = document.getElementById("cancel-form");
 const bookFormPopUp = document.getElementById("modal");
+const DEFAULT_COVER = "https://rhbooks.com.ng/wp-content/uploads/2022/03/book-placeholder.png"
+
 
 // opens "add book" form as a pop up window
 openBookForm.addEventListener("click", () => {
@@ -51,7 +53,7 @@ const bookFormSubmission = document.querySelector(".book-form").addEventListener
     const author = document.querySelector("#author").value.trim();
     const pages = document.querySelector("#pages").value;
     const read = document.querySelector("#read").value;
-    const bookCover = document.querySelector("#cover").value.trim();
+    const bookCover = document.querySelector("#cover").value.trim() || DEFAULT_COVER;
     const bookRating = currentRating;
 
     if (!editMode && event.submitter.value === "submit") {
@@ -107,7 +109,7 @@ function displayLibrary() {
         // information about the book
         const libraryBookInfo = document.createElement("div");
         libraryBookInfo.id = "library-card-info";
-         libraryBookInfo.innerHTML = `<div><span>${book.title}</span><br>${book.author}<br>${book.pages} pages</div>`
+        libraryBookInfo.innerHTML = `<div><span>${book.title}</span><br>${book.author}<br>${book.pages} pages</div>`
         libraryCard.appendChild(libraryBookInfo);
 
         //display star rating for each book

@@ -10,16 +10,24 @@ body {
     display: flex;
     flex-direction: column;
     margin: 50px;
+    
 
 }
 
 header {
     background-color: white;
-    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    box-sizing: border-box;
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    padding: 15px 50px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    z-index: 998;
 }
 
 
@@ -27,7 +35,7 @@ header {
     display: grid;
     grid-template-columns: repeat(4, minmax(200px,1fr));
     gap: 20px;
-    padding: 20px 0;
+    padding: 50px 0;
 }
 
 .library-card {
