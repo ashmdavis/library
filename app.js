@@ -1,6 +1,9 @@
 let storedBooks = JSON.parse(localStorage.getItem("books"));
 let myLibrary = Array.isArray(storedBooks) ? storedBooks : [];
 
+let editMode = false;
+let bookBeingEdited = null;
+
 // library loaded at the beginning of page refresh
 displayLibrary();
 
@@ -42,20 +45,33 @@ cancelBookForm.addEventListener("click", () => {
 const bookFormSubmission = document.querySelector(".book-form").addEventListener("submit", function (event) {
     event.preventDefault();
 
-    if (event.submitter.value === "submit") {
-        const title = document.querySelector("#title").value.trim();
-        const author = document.querySelector("#author").value.trim();
-        const pages = document.querySelector("#pages").value;
-        const read = document.querySelector("#read").value;
-        const bookCover = document.querySelector("#cover").value.trim();
+    const title = document.querySelector("#title").value.trim();
+    const author = document.querySelector("#author").value.trim();
+    const pages = document.querySelector("#pages").value;
+    const read = document.querySelector("#read").value;
+    const bookCover = document.querySelector("#cover").value.trim();
 
+    if (!editMode && event.submitter.value === "submit") {
+        // add new book as long as submit button is clicked
         const newBook = new Book(title, author, pages, read, bookCover);
-
         addBookToLibrary(newBook);
-        displayLibrary();
+    } else {
+        const index = myLibrary.findIndex(book => book.id === bookBeingEdited);
+        // edits an existing book
+        if (index !== -1) {
+            myLibrary[index].title = title;
+            myLibrary[index].author = author;
+            myLibrary[index].pages = pages;
+            myLibrary[index].read = read;
+            myLibrary[index].bookCover = bookCover;
+        }
+        editMode = false;
+        bookBeingEdited = null;
     }
+
     event.target.reset();
     bookFormPopUp.classList.remove("open");
+    document.querySelector("#form-header").innerText = "Add New Book";
     localStorage.setItem("books", JSON.stringify(myLibrary));
     displayLibrary();
 });
@@ -127,6 +143,7 @@ function displayLibrary() {
         editCardButton.classList.add("card-ui-buttons");
         editCardButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h357l-80 80H200v560h560v-278l80-80v358q0 33-23.5 56.5T760-120H200Zm280-360ZM360-360v-170l367-367q12-12 27-18t30-6q16 0 30.5 6t26.5 18l56 57q11 12 17 26.5t6 29.5q0 15-5.5 29.5T897-728L530-360H360Zm481-424-56-56 56 56ZM440-440h56l232-232-28-28-29-28-231 231v57Zm260-260-29-28 29 28 28 28-28-28Z"/></svg>`
         cardButtonContainer.appendChild(editCardButton);
+        editBook(editCardButton, book);
     });
 }
 
@@ -140,6 +157,24 @@ function deleteBook(bookDeleteButton, book) {
             localStorage.setItem("books", JSON.stringify(myLibrary));
             displayLibrary();
         }
+    });
+}
+
+function editBook(editCardButton, book) {
+    editCardButton.addEventListener("click", () => {
+        
+        editMode = true;
+        bookBeingEdited = book.id;
+        
+        // prefill form field with already existing information
+        document.querySelector("#title").value = book.title;
+        document.querySelector("#author").value = book.author;
+        document.querySelector("#pages").value = book.pages;
+        document.querySelector("#read").value = book.read;
+        document.querySelector("#cover").value = book.bookCover;
+
+        bookFormPopUp.classList.add("open");
+        document.querySelector("#form-header").innerText = "Edit Book";
     });
 }
 
