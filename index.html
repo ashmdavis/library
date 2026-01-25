@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Library</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=kid_star" />
 
 </head>
 
@@ -40,6 +41,16 @@
                         <option value="read">Read</option>
                         <option value="unfinished">Unfinished</option>
                     </select>
+                    <div class="ratings-container">
+                        <p>Want to rate this book with stars?</p>
+                        <div id="ratings">
+                            <span data-value="1">&#9733;</span>
+                            <span data-value="2">&#9733;</span>
+                            <span data-value="3">&#9733;</span>
+                            <span data-value="4">&#9733;</span>
+                            <span data-value="5">&#9733;</span>
+                        </div>
+                    </div>
                     <div id="form-buttons">
                         <button id="submit-form" type="submit" value="submit">Submit</button>
                         <button id="cancel-form" value="cancel">Cancel</button>

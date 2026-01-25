@@ -3,6 +3,7 @@ let myLibrary = Array.isArray(storedBooks) ? storedBooks : [];
 
 let editMode = false;
 let bookBeingEdited = null;
+let currentRating = 0;
 
 // library loaded at the beginning of page refresh
 displayLibrary();
@@ -16,12 +17,13 @@ if (myLibrary.length === 0) {
 }
 
 // Constructor book function
-function Book(title, author, pages, read, bookCover) {
+function Book(title, author, pages, read, bookCover, bookRating) {
     this.title = title;
     this.author = author;
     this.pages = pages;
     this.read = read;
     this.bookCover = bookCover;
+    this.bookRating = bookRating;
     this.id = crypto.randomUUID(); // each book gets a unique ID
     this.info = function () {
         return `<span>${title}</span><br>${author}<br>${pages} pages<br>${read}`
@@ -50,10 +52,11 @@ const bookFormSubmission = document.querySelector(".book-form").addEventListener
     const pages = document.querySelector("#pages").value;
     const read = document.querySelector("#read").value;
     const bookCover = document.querySelector("#cover").value.trim();
+    const bookRating = currentRating;
 
     if (!editMode && event.submitter.value === "submit") {
         // add new book as long as submit button is clicked
-        const newBook = new Book(title, author, pages, read, bookCover);
+        const newBook = new Book(title, author, pages, read, bookCover, bookRating);
         addBookToLibrary(newBook);
     } else {
         const index = myLibrary.findIndex(book => book.id === bookBeingEdited);
@@ -64,14 +67,22 @@ const bookFormSubmission = document.querySelector(".book-form").addEventListener
             myLibrary[index].pages = pages;
             myLibrary[index].read = read;
             myLibrary[index].bookCover = bookCover;
+            myLibrary[index].bookRating = bookRating;
         }
         editMode = false;
         bookBeingEdited = null;
     }
 
+    // reset book form
     event.target.reset();
+    // reset star rating
+    currentRating = 0;
+    updateStarDisplay(document.querySelectorAll("#ratings span"), currentRating);
+    // close form pop up
     bookFormPopUp.classList.remove("open");
+    // update header to add book state
     document.querySelector("#form-header").innerText = "Add New Book";
+    // add new book to local storage
     localStorage.setItem("books", JSON.stringify(myLibrary));
     displayLibrary();
 });
@@ -96,8 +107,18 @@ function displayLibrary() {
         // information about the book
         const libraryBookInfo = document.createElement("div");
         libraryBookInfo.id = "library-card-info";
-        libraryBookInfo.innerHTML = `<div><span>${book.title}</span><br>${book.author}<br>${book.pages} pages</div>`
+         libraryBookInfo.innerHTML = `<div><span>${book.title}</span><br>${book.author}<br>${book.pages} pages</div>`
         libraryCard.appendChild(libraryBookInfo);
+
+        //display star rating for each book
+        const ratingDisplay = document.createElement("div");
+        ratingDisplay.classList.add("book-rating");
+        // determine full and empty stars
+        const fullStars = book.bookRating ? parseInt(book.bookRating) : 0;
+        const emptyStars = 5 - fullStars;
+        // build visual star rating
+        ratingDisplay.innerHTML = "&#9733;".repeat(fullStars) + `<span class="empty">` + "&#9733;".repeat(emptyStars) + "</span>";
+        libraryBookInfo.appendChild(ratingDisplay);
 
         // container displaying expanded view elements
         expandedCardContainer = document.createElement("div")
@@ -162,10 +183,10 @@ function deleteBook(bookDeleteButton, book) {
 
 function editBook(editCardButton, book) {
     editCardButton.addEventListener("click", () => {
-        
+
         editMode = true;
         bookBeingEdited = book.id;
-        
+
         // prefill form field with already existing information
         document.querySelector("#title").value = book.title;
         document.querySelector("#author").value = book.author;
@@ -175,6 +196,8 @@ function editBook(editCardButton, book) {
 
         bookFormPopUp.classList.add("open");
         document.querySelector("#form-header").innerText = "Edit Book";
+        currentRating = book.bookRating || 0;
+        updateStarDisplay(document.querySelectorAll("#ratings span"), currentRating);
     });
 }
 
@@ -192,6 +215,38 @@ function displayReadStatusTag(readStatus, book) {
         readStatus.innerText = "Unfinished";
     }
 }
+
+function starRating() {
+    const stars = document.querySelectorAll("#ratings span");
+
+    stars.forEach((star) => {
+        star.addEventListener("click", (e) => {
+            currentRating = parseInt(e.target.dataset.value);
+
+            // Highlight all stars up to the clicked one
+            updateStarDisplay(stars, currentRating);
+        });
+
+        // highlight temporarily on hover
+        star.addEventListener("mouseover", (e) => {
+            const hoverValue = parseInt(e.target.dataset.value);
+            updateStarDisplay(stars, hoverValue);
+        });
+
+        // restore actual rating when mouse leaves
+        star.addEventListener("mouseleave", () => {
+            updateStarDisplay(stars, currentRating);
+        });
+    });
+}
+
+function updateStarDisplay(stars, value) {
+    stars.forEach((s, index) => {
+        s.classList.toggle("active", index < value);
+    });
+}
+
+starRating();
 
 function expandBookCard(libraryCard) {
     libraryCard.addEventListener("click", function () {
@@ -216,8 +271,8 @@ function closeBookCard(closeActiveCard, libraryCard) {
 
 // book demos
 function bookDemo() {
-    const theHungerGames = new Book("The Hunger Games", "Suzanne Collins", "384", "read", "https://m.media-amazon.com/images/I/71un2hI4mcL._SL1500_.jpg");
-    const twilight = new Book("Twilight", "Stephenie Meyer", "416", "read", "https://m.media-amazon.com/images/I/61hnjkhSdcL._SL1500_.jpg");
+    const theHungerGames = new Book("The Hunger Games", "Suzanne Collins", "384", "read", "https://m.media-amazon.com/images/I/71un2hI4mcL._SL1500_.jpg", 4);
+    const twilight = new Book("Twilight", "Stephenie Meyer", "416", "read", "https://m.media-amazon.com/images/I/61hnjkhSdcL._SL1500_.jpg", 2);
     const theHobbit = new Book("The Hobbit", "J.R.R Tolkien", "300", "to read", "https://m.media-amazon.com/images/I/712cDO7d73L._SL1500_.jpg");
 
     myLibrary.push(theHungerGames);

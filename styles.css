@@ -110,6 +110,47 @@ header {
     background-color: rgb(255, 195, 84);
 }
 
+.ratings-container {
+    display: inline-block;
+    padding: 20px 0;
+}
+
+.book-rating {
+    display: flex;
+    align-items: center;
+    font-size: 23px;
+    color: orange;
+    position: fixed;
+    margin-top: 60px;
+    
+}
+
+.book-rating .empty {
+    color: lightgray;
+}
+
+#ratings {
+    display: flex;
+    gap: 3px;
+}
+
+#ratings span {
+    cursor: pointer;
+    color: lightgray;
+    transition: color 0.2s, transform 0.2s;
+    font-size: 25px;
+}
+
+#ratings span:hover {
+    color: orange;
+    transform: scale(1.1);
+}
+
+
+#ratings span.active{
+    color: orange;
+}
+
 .library-card.expanded #library-book-cover {
     width: 350px;
     height: inherit;
