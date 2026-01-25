@@ -124,7 +124,7 @@ function displayLibrary() {
         closeActiveCard.addEventListener("click", () => {
             setTimeout(() => {
                 libraryCard.classList.remove("expanded");
-            }, 50); 
+            }, 50);
         });
 
         const bookDeleteButton = document.createElement("button");
@@ -135,9 +135,14 @@ function displayLibrary() {
 
         // delete book from library
         bookDeleteButton.addEventListener("click", () => {
-            myLibrary = myLibrary.filter(libraryCard => libraryCard.id !== book.id);
-            localStorage.setItem("books", JSON.stringify(myLibrary));
-            displayLibrary();
+            let result = confirm("Are you sure you want to delete this book? This can not be undone.")
+            if (result === false) {
+                return;
+            } else {
+                myLibrary = myLibrary.filter(libraryCard => libraryCard.id !== book.id);
+                localStorage.setItem("books", JSON.stringify(myLibrary));
+                displayLibrary();
+            }
         });
 
         // edit book information
