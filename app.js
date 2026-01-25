@@ -1,10 +1,11 @@
-let myLibrary = JSON.parse(localStorage.getItem("books")) || [];
+let storedBooks = JSON.parse(localStorage.getItem("books"));
+let myLibrary = Array.isArray(storedBooks) ? storedBooks : [];
 
 // library loaded at the beginning of page refresh
 displayLibrary();
 
 // book demos are only loaded into local storage once, avoiding duplication at page refresh
-if (!myLibrary || myLibrary.length === 0) {
+if (myLibrary.length === 0) {
     bookDemo();
     localStorage.setItem("books", JSON.stringify(myLibrary));
 } else {
@@ -82,26 +83,16 @@ function displayLibrary() {
         libraryBookInfo.innerHTML = `<div><span>${book.title}</span><br>${book.author}<br>${book.pages} pages</div>`
         libraryCard.appendChild(libraryBookInfo);
 
+        // container displaying expanded view elements
         expandedCardContainer = document.createElement("div")
         expandedCardContainer.id = "expanded-card-container";
         libraryBookInfo.appendChild(expandedCardContainer);
 
+        // display user read status tag base on input
         const readStatus = document.createElement("div");
         readStatus.id = "read-status";
         expandedCardContainer.appendChild(readStatus);
-
-        if (book.read === "read") {
-            readStatus.classList.add("read");
-            readStatus.innerText = "Read";
-
-        } else if (book.read === "to read") {
-            readStatus.classList.add("not-read");
-            readStatus.innerText = "To Read";
-
-        } else if (book.read === "unfinished") {
-            readStatus.classList.add("did-not-finish");
-            readStatus.innerText = "Unfinished";
-        }
+        displayReadStatusTag(readStatus, book);
 
         // book cover art
         const libraryBookCover = document.createElement("div");
@@ -109,43 +100,28 @@ function displayLibrary() {
         libraryBookCover.id = "library-book-cover";
         libraryCard.appendChild(libraryBookCover);
 
-        // UI when book card is selected
+        // expanded view button container
         const cardButtonContainer = document.createElement("div");
         expandedCardContainer.appendChild(cardButtonContainer);
         cardButtonContainer.id = "card-button-controls";
 
+        // close expanded view button
         const closeActiveCard = document.createElement("button");
         closeActiveCard.id = "close-active-card";
         closeActiveCard.classList.add("card-ui-buttons");
         closeActiveCard.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>`
         cardButtonContainer.appendChild(closeActiveCard);
+        closeBookCard(closeActiveCard, libraryCard);
 
-        // close card that is in active states
-        closeActiveCard.addEventListener("click", () => {
-            setTimeout(() => {
-                libraryCard.classList.remove("expanded");
-            }, 50);
-        });
-
+        // delete book button
         const bookDeleteButton = document.createElement("button");
         bookDeleteButton.id = "delete-book";
         bookDeleteButton.classList.add("card-ui-buttons");
         bookDeleteButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>`
         cardButtonContainer.appendChild(bookDeleteButton);
+        deleteBook(bookDeleteButton, book);
 
-        // delete book from library
-        bookDeleteButton.addEventListener("click", () => {
-            let result = confirm("Are you sure you want to delete this book? This can not be undone.")
-            if (result === false) {
-                return;
-            } else {
-                myLibrary = myLibrary.filter(libraryCard => libraryCard.id !== book.id);
-                localStorage.setItem("books", JSON.stringify(myLibrary));
-                displayLibrary();
-            }
-        });
-
-        // edit book information
+        // edit book button
         const editCardButton = document.createElement("button");
         editCardButton.id = "edit-card";
         editCardButton.classList.add("card-ui-buttons");
@@ -154,16 +130,52 @@ function displayLibrary() {
     });
 }
 
-function expandBookCard(card) {
-    card.addEventListener("click", function () {
-        card.classList.add("expanded");
+function deleteBook(bookDeleteButton, book) {
+    bookDeleteButton.addEventListener("click", () => {
+        let result = confirm("Are you sure you want to delete this book? This can not be undone.")
+        if (result === false) {
+            return;
+        } else {
+            myLibrary = myLibrary.filter(libraryCard => libraryCard.id !== book.id);
+            localStorage.setItem("books", JSON.stringify(myLibrary));
+            displayLibrary();
+        }
+    });
+}
+
+function displayReadStatusTag(readStatus, book) {
+    if (book.read === "read") {
+        readStatus.classList.add("read");
+        readStatus.innerText = "Read";
+
+    } else if (book.read === "to read") {
+        readStatus.classList.add("not-read");
+        readStatus.innerText = "To Read";
+
+    } else if (book.read === "unfinished") {
+        readStatus.classList.add("did-not-finish");
+        readStatus.innerText = "Unfinished";
+    }
+}
+
+function expandBookCard(libraryCard) {
+    libraryCard.addEventListener("click", function () {
+        libraryCard.classList.add("expanded");
     });
 
     // if click outside of active card, remove class
     document.addEventListener("click", e => {
-        if (!card.contains(e.target)) {
-            card.classList.remove("expanded");
+        if (!libraryCard.contains(e.target)) {
+            libraryCard.classList.remove("expanded");
         }
+    });
+}
+
+function closeBookCard(closeActiveCard, libraryCard) {
+    closeActiveCard.addEventListener("click", () => {
+        setTimeout(() => {
+            libraryCard.classList.remove("expanded");
+        }, 50);
     });
 }
 
