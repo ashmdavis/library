@@ -54,3 +54,5 @@ This project was the most challenging because there were a lot of things that I'
 - The console tells all and does not lie.
 
 ## 📷 Preview
+
+https://github.com/user-attachments/assets/ee57f23a-69ac-45e8-8f9b-a68baaf5e031
