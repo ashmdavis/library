@@ -11,6 +11,7 @@ body {
     flex-direction: column;
     margin: 50px;
     
+    
 
 }
 
@@ -283,22 +284,34 @@ input[type="url"] {
    border: none;
    border-radius: 5px;
    cursor: pointer;
-    
+   font-weight: bold;
+   transition: background-color 0.3s ease-out;
 }
 
 #open-book-form {
     height: 50px;
-    width: 100px;
+    width: 150px;
+}
+
+#cancel-form {
+    color: rgb(18, 18, 78);
+}
+
+#open-book-form,
+#submit-form {
+    background-color: rgb(18, 18, 78);
+    color: rgb(255, 255, 255);
 }
 
 #open-book-form:hover,
 #submit-form:hover {
-    background-color: rgb(255, 171, 92);
-   
+    background-color: rgb(27, 27, 114);
+    transition: background-color 0.3s ease-out;
 }
 
 #cancel-form:hover {
-    background-color: rgb(253, 209, 209);
+    background-color: rgba(18, 18, 78, 0.158);
+    transition: background-color 0.3s ease-out;
 }
 
 span {
