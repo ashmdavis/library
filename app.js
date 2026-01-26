@@ -25,9 +25,6 @@ function Book(title, author, pages, read, bookCover, bookRating) {
     this.bookCover = bookCover;
     this.bookRating = bookRating;
     this.id = crypto.randomUUID(); // each book gets a unique ID
-    this.info = function () {
-        return `<span>${title}</span><br>${author}<br>${pages} pages<br>${read}`
-    }
 }
 
 const openBookForm = document.getElementById("open-book-form");
