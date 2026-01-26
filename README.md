@@ -2,6 +2,8 @@
 
 This library tracker was created in response to a project presented by The Odin Project. The project came with some requirement but still comes with some creative freedom. As someone who reads a lot of books and keeps track of them, I approached this project as a way to make my own dream library tracker. I kept it minimal yet still effective.
 
+Check out the live demo [here](https://ashmdavis.github.io/library/).
+
 **Built With:** 
 - `JavaScript`
 - `CSS`
