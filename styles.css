@@ -51,7 +51,7 @@ header {
 }
 
 .library-card.expanded {
-    height: 300px;
+    height: 250px;
     transition: height 0.3s ease-out;
 }
 .library-card:hover.expanded {
@@ -85,8 +85,13 @@ header {
     padding: 15px 15px;
     display: flex;
     flex-direction: column;
+    /* justify-content: space-between; */
+}
+
+#library-card-info {
+    display: flex;
+    flex-direction: column;
     justify-content: space-between;
-    
 }
 
 #library-book-cover {
@@ -128,9 +133,6 @@ header {
     align-items: center;
     font-size: 23px;
     color: orange;
-    position: fixed;
-    margin-top: 60px;
-    
 }
 
 .book-rating .empty {
@@ -160,7 +162,7 @@ header {
 }
 
 .library-card.expanded #library-book-cover {
-    width: 350px;
+    width: 285px;
     height: inherit;
     transition: width 0.3s ease-out;
 }
