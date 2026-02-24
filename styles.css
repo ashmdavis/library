@@ -321,6 +321,28 @@ span {
     font-weight: bold;
 }
 
+/* error message styles */
+.error {
+  width: 100%;
+  padding: 0;
+
+  font-size: 80%;
+  color: white;
+  background-color: rgb(86, 37, 150);
+  border-radius: 0 0 5px 5px;
+
+  box-sizing: border-box;
+}
+
+.error.active {
+  padding: 0.3em;
+}
+
+/* invalid fields */
+/* input:invalid {
+    border-color: rgb(86, 37, 150);
+} */
+
 @media (max-width: 1400px) {
     .library-container {
         grid-template-columns: repeat(3, minmax(200px,1fr));

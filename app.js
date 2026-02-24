@@ -32,7 +32,6 @@ const cancelBookForm = document.getElementById("cancel-form");
 const bookFormPopUp = document.getElementById("modal");
 const DEFAULT_COVER = "https://rhbooks.com.ng/wp-content/uploads/2022/03/book-placeholder.png"
 
-
 // opens "add book" form as a pop up window
 openBookForm.addEventListener("click", () => {
     bookFormPopUp.classList.add("open");
@@ -53,10 +52,22 @@ const bookFormSubmission = document.querySelector(".book-form").addEventListener
     const bookCover = document.querySelector("#cover").value.trim() || DEFAULT_COVER;
     const bookRating = currentRating;
 
+    if (!titleInput.validity.valid || !authorInput.validity.valid) {
+        showError();
+        event.preventDefault();
+        return;
+    }
+    else if (!titleInput.validity.valid && !authorInput.validity.valid) {
+        showError();
+        event.preventDefault();
+        return;
+    }
+
     if (!editMode && event.submitter.value === "submit") {
         // add new book as long as submit button is clicked
         const newBook = new Book(title, author, pages, read, bookCover, bookRating);
         addBookToLibrary(newBook);
+
     } else {
         const index = myLibrary.findIndex(book => book.id === bookBeingEdited);
         // edits an existing book
@@ -279,4 +290,40 @@ function bookDemo() {
     myLibrary.push(theHobbit)
 
     displayLibrary();
+}
+
+// FORM VALIDATION //
+const titleInput = document.querySelector("#title");
+const titleError = document.querySelector("#title + span.error");
+
+const authorInput = document.querySelector("#author");
+const authorError = document.querySelector("#author + span.error");
+
+titleInput.addEventListener("input", () => {
+    if (titleInput.validity.valid) {
+        titleError.textContent = "";
+        titleError.className = "error";
+    } else {
+        showError();
+    }
+});
+
+authorInput.addEventListener("input", () => {
+    if (authorInput.validity.valid) {
+        authorError.textContent = "";
+        authorError.className = "error";
+    } else {
+        showError();
+    }
+});
+
+function showError() {
+    if (titleInput.validity.valueMissing) {
+        titleError.textContent = "You need to enter a book title";
+        titleError.className = "error active";
+    }
+    if (authorInput.validity.valueMissing) {
+        authorError.textContent = "You need to enter an author name";
+        authorError.className = "error active";
+    }   
 }

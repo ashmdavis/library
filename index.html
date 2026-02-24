@@ -21,13 +21,15 @@
 
         <div class="modal" id="modal">
             <div class="form-container" id="form-container">
-                <form class="book-form">
+                <form class="book-form" novalidate>
                     <h2 id="form-header">Add New Book</h2>
                     <label for="title">Title</label>
-                    <input type="text" name="title" id="title" placeholder="e.g. The Hunger Games">
+                    <input type="text" name="title" id="title" placeholder="e.g. The Hunger Games" required>
+                    <span class="error" aria-live="polite"></span>
 
                     <label for="author">Author</label>
-                    <input type="text" name="author" id="author" placeholder="e.g. Suzanne Collins">
+                    <input type="text" name="author" id="author" placeholder="e.g. Suzanne Collins" required>
+                    <span class="error" aria-live="polite"></span>
 
                     <label for="pages">Pages</label>
                     <input type="number" name="pages" id="pages" placeholder="e.g. 384">
