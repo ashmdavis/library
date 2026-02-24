@@ -41,6 +41,7 @@ header {
 
 .library-card {
     background-color: gray;
+    cursor: pointer;
     width: 100%;
     height: 200px;
     display: flex;
@@ -52,6 +53,7 @@ header {
 }
 
 .library-card.expanded {
+    cursor: auto;
     height: 250px;
     transition: height 0.3s ease-out;
 }
@@ -169,6 +171,7 @@ header {
 }
 
 .card-ui-buttons {
+    cursor: pointer;
     height: 30px;
     width: 30px;
     display: flex;
